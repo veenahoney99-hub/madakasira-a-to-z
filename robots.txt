@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://veenahoney99-hub.github.io/madakasira-a-to-z/sitemap.xml
