@@ -94,7 +94,7 @@
 <div class="search"><input id="q" placeholder="Search businesses, places, services..."><button onclick="search()">⌕</button></div>
 </header>
 <section class="hero" style="margin:16px 20px 0"><img src="MadakasiraFort-Top-View.jpg" alt="Madakasira Fort top view"><div class="heroText"><h2>Discover Madakasira</h2><p>Explore local places, services and businesses in one place.</p></div></section>
-<div class="layout" style="display:grid!important;grid-template-columns:minmax(220px,280px) minmax(0,1fr)!important;gap:16px;align-items:start;padding:16px">
+<div class="layout" style="display:grid!important;grid-template-columns:280px minmax(0,1fr)!important;column-gap:20px;align-items:start;padding:16px;width:100%">
   <aside class="box consult-panel">
     <div class="veena">Veena</div>
     <h2>CONSULTANCY</h2>
@@ -110,8 +110,8 @@
     <button class="primary" onclick="openModal()">Add / Claim Listing</button>
     <div class="note">Want your business listed, corrected or claimed? Submit your details for verification.</div>
   </aside>
-  <main style="min-width:0">
-    <section id="homePage">
+  <main style="display:block!important;min-width:0;width:100%">
+    <section id="homePage" style="display:block;width:100%;min-width:0">
       <h2>Explore Madakasira</h2>
       <p>Select a category to find local services.</p>
       <div class="category-grid" id="categoryGrid"></div>
