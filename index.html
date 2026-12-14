@@ -24,7 +24,10 @@
 /* Homepage category grid */
 
 .layout {
-  display: block;
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
   padding: 20px;
 }
 
