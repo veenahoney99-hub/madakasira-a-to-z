@@ -20,6 +20,63 @@
 .footer{padding:16px 30px;background:#e1f4ff;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px;font-size:14px}
 .modal{display:none;position:fixed;inset:0;background:#001b3d66;z-index:20;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.modalBox{background:#fff;border-radius:16px;padding:22px;max-width:500px;width:100%}.modalBox h2{margin-top:0}.modalBox input,.modalBox textarea,.modalBox select{width:100%;padding:11px;margin:6px 0 10px;border:1px solid #c6dceb;border-radius:8px}.close{float:right;border:0;background:none;font-size:24px;cursor:pointer}.toast{display:none;position:fixed;right:20px;bottom:20px;background:#12346d;color:white;padding:13px 18px;border-radius:10px;z-index:30}
 @media(max-width:1100px){.layout{grid-template-columns:210px 1fr}.consult{grid-column:1/-1;min-height:auto}.list{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.header{display:block}.brand h1{font-size:36px}.search{width:100%;margin-top:14px}.layout{display:block;padding:10px}.sidebar{margin-bottom:12px}.nav{display:flex;overflow:auto}.nav button{min-width:max-content}.list{grid-template-columns:1fr}.heroText{left:20px;top:30px}.heroText h2{font-size:26px}}
+
+/* Homepage category grid */
+
+.layout {
+  display: block;
+  padding: 20px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin: 20px 0;
+}
+
+.category-card {
+  background: white;
+  border: 1px solid #b8dcf5;
+  border-radius: 16px;
+  padding: 25px 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.category-card:hover {
+  background: #e5f5ff;
+  transform: translateY(-4px);
+}
+
+.category-card .icon {
+  font-size: 38px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.category-card h3 {
+  font-size: 15px;
+  margin: 0;
+  color: #12346d;
+}
+
+.back-button {
+  padding: 10px 16px;
+  background: #0878e8;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 15px;
+}
+
+@media(max-width:700px) {
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 </style>
 </head>
 <body>
@@ -28,13 +85,24 @@
 <div class="search"><input id="q" placeholder="Search businesses, places, services..."><button onclick="search()">⌕</button></div>
 </header>
 <div class="layout">
-<aside class="box"><nav class="nav" id="nav"></nav></aside>
-<main>
-<section class="hero"><img src="assets/madakasira-fort.jpg" alt="Madakasira Fort"><div class="heroText"><h2>Madakasira Local Directory</h2><p>Find local businesses, schools, hospitals, government offices, banks and more.</p><button class="primary" onclick="allListings()">Explore Directory ›</button></div></section>
-<div class="toolbar"><h2 id="title">All Listings</h2><div class="count" id="count"></div></div>
-<section class="list" id="list"></section>
-</main>
-<aside class="box consult"><div class="veena">Veena</div><h2>CONSULTANCY</h2><p><b>Business Support &<br>Consultancy Services</b></p><div class="checks"><div><span>✓</span>Business Setup</div><div><span>✓</span>Digital Solutions</div><div><span>✓</span>Documentation</div><div><span>✓</span>Tax & Compliance</div><div><span>✓</span>Other Services</div></div><p style="font:22px cursive;color:#16488e">We Guide, You Grow!</p><button class="primary" onclick="openModal()">Add / Claim Listing</button><div class="note">Want your business listed, corrected or claimed? Submit your details for verification.</div></aside>
+  <main>
+    <section id="homePage">
+      <h2>Explore Madakasira</h2>
+      <p>Select a category to find local services.</p>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <section id="listingPage" style="display:none">
+      <button class="back-button" onclick="showCategories()">
+        ← Back to Categories
+      </button>
+      <div class="toolbar">
+        <h2 id="title">Listings</h2>
+        <div class="count" id="count"></div>
+      </div>
+      <section class="list" id="list"></section>
+    </section>
+  </main>
 </div>
 <footer class="footer"><div>© 2026 Madakasira A to Z. All Rights Reserved.</div><div>☎ Contact Us &nbsp; | &nbsp; 📍 Madakasira, Andhra Pradesh</div><div>Facebook &nbsp; Instagram &nbsp; WhatsApp</div></footer>
 
@@ -42,18 +110,158 @@
 <div class="toast" id="toast"></div>
 <script>
 const data={"categories": ["Electrical", "Plumbing", "Carpentors", "House Keeping", "Water Wash", "Cabs", "Bike for Rent", "Clothing", "Mobile", "Super Markets", "Temples", "Auto", "Schools", "Hospital", "Govt. Offices", "Banks","Chruches"], "icons": {"Electrical": "⚡", "Plumbing": "🚰", "Carpentors": "🔨", "House Keeping": "🏠", "Water Wash": "🚿", "Cabs": "🚕", "Bike for Rent": "🏍️", "Clothing": "👕", "Mobile": "📱", "Super Markets": "🛒", "Temples": "🛕", "Auto": "🛺", "Schools": "🎓", "Hospital": "🏥", "Govt. Offices": "🏛️", "Banks": "🏦","Chruches":"⛪"}, "listings": [{"cat": "Electrical", "name": "Ramdev Electrical And Hardwer", "address": "W7QF+Q4G, Madakshira, Andhra Pradesh 515301", "phone": "+919494672846", "rating": "4.6", "reviews": "9", "type": "Hardware / Electrical", "ref": "Local business listing"}, {"cat": "Carpentors", "name": "Carpenter naga", "address": "W76V+JQH, Sc colony Road, Haresamudram, Madakasira, Andhra Pradesh 515301", "phone": "", "rating": "", "reviews": "", "type": "Carpenter / Housing service", "ref": "Local business listing"}, {"cat": "Cabs", "name": "Driver", "address": "Near Sai Baba Temple, Madakshira, Andhra Pradesh 515301", "phone": "", "rating": "", "reviews": "", "type": "Taxi service", "ref": "Local business listing"}, {"cat": "Clothing", "name": "Royal Fashion Madakasira", "address": "Madakshira, Andhra Pradesh 515301", "phone": "+918074900556", "rating": "5.0", "reviews": "2", "type": "Clothing store", "ref": "Local business listing"}, {"cat": "Clothing", "name": "SAI CHANDANA TEXTILE MADAKASIRA", "address": "Madakasira Amarapuram Rd, Madakshira, Andhra Pradesh 515301", "phone": "", "rating": "5.0", "reviews": "1", "type": "Clothing store", "ref": "Local business listing"}, {"cat": "Mobile", "name": "Reddy Mobiles Madakasira", "address": "SH 96, Madakshira, Andhra Pradesh 515301", "phone": "+919492965210", "rating": "4.5", "reviews": "75", "type": "Cell phone store", "ref": "Local business listing"}, {"cat": "Mobile", "name": "Sri Venkateswara Mobile Shop", "address": "13-2, Amarapuram Rd, Shankar Nagar, Sai Nagar, Madakshira, Andhra Pradesh 515301", "phone": "", "rating": "5.0", "reviews": "3", "type": "Mobile phone repair shop", "ref": "Local business listing"}, {"cat": "Super Markets", "name": "Amma Hyper Mart", "address": "New Road, Madakshira, Andhra Pradesh 515301", "phone": "+919490214335", "rating": "4.2", "reviews": "64", "type": "Indian grocery store", "ref": "Local business listing"}, {"cat": "Super Markets", "name": "S V Super Market", "address": "W7MC+GR9, Madakshira, Andhra Pradesh 515301", "phone": "", "rating": "4.4", "reviews": "55", "type": "Grocery store", "ref": "Local business listing"}, {"cat": "Temples", "name": "Sri Shirdi Sai Baba Nitya Annadana Temple", "address": "W7Q7+RVG, Madakshira, Andhra Pradesh 515301", "phone": "", "rating": "4.6", "reviews": "316", "type": "Hindu temple", "ref": "Local business listing"}, {"cat": "Temples", "name": "Neelakanteshwara Swamy Temple", "address": "Madakasira Agali Rd, Neelakantapuram, Govindapuram, Andhra Pradesh 515291", "phone": "+919492623700", "rating": "4.8", "reviews": "40", "type": "Hindu temple", "ref": "Local business listing"}, {"cat": "Auto", "name": "Sree Venkateswara Automobiles", "address": "SH-3, Madugiri Pavagada Chikkahalli Road, Madakshira, Andhra Pradesh 515301", "phone": "+918985390744", "rating": "4.2", "reviews": "5", "type": "Auto repair shop", "ref": "Local business listing"}, {"cat": "Schools", "name": "Z.P.H.S. (Urdu), Madakasira", "address": "Amarapuram Rd, Madakshira, Andhra Pradesh 515301", "phone": "", "rating": "", "reviews": "", "type": "High school", "ref": "Local business listing"}, {"cat": "Schools", "name": "Kasturi Ba Girls High School", "address": "Madakshira / Melavoi, Andhra Pradesh 515291", "phone": "", "rating": "", "reviews": "", "type": "Girls' high school", "ref": "Local business listing"}, {"cat": "Schools", "name": "Sri Siddartha Vidyanikethan E-Techno English Medium School", "address": "W7R7+2PJ, Madakshira, Andhra Pradesh 515301", "phone": "", "rating": "", "reviews": "", "type": "Elementary school", "ref": "Local business listing"}, {"cat": "Schools", "name": "KGBV Madakasira", "address": "K. Gundumala, Madakasira, Sri Sathya Sai District, Andhra Pradesh 515301", "phone": "", "rating": "", "reviews": "", "type": "Government senior secondary school", "ref": "CBSE SARAS"}, {"cat": "Hospital", "name": "Government Hospital, Madakasira", "address": "W7R7+9W2, Madakshira, Andhra Pradesh 515301", "phone": "", "rating": "2.8", "reviews": "12", "type": "Hospital", "ref": "Local business listing"}, {"cat": "Hospital", "name": "Shree Maruthi Hospital", "address": "Penukonda Rd, Madakshira, Andhra Pradesh 515301", "phone": "+919440064374", "rating": "", "reviews": "", "type": "Hospital", "ref": "Local business listing"}, {"cat": "Hospital", "name": "Government Hospital, Gudibanda", "address": "Rajiv Colony, Gudibanda, Madakasira, Andhra Pradesh 515271", "phone": "", "rating": "4.0", "reviews": "1", "type": "Hospital", "ref": "Local business listing"}, {"cat": "Govt. Offices", "name": "Madakasira Municipal Office", "address": "W7Q7+HW6, Madakshira, Andhra Pradesh 515301", "phone": "", "rating": "4.5", "reviews": "4", "type": "City government office", "ref": "Local business listing"}, {"cat": "Govt. Offices", "name": "MPD Office Madakasira", "address": "15-21, Shankar Nagar, Sai Nagar, Madakshira, Andhra Pradesh 515301", "phone": "", "rating": "", "reviews": "", "type": "Government office", "ref": "Local business listing"}, {"cat": "Banks", "name": "SBI Agri Commercial Branch Madakasira", "address": "State Bank Building, Amarapuram Rd, Madakshira, Andhra Pradesh 515301", "phone": "", "rating": "2.7", "reviews": "35", "type": "Bank", "ifsc": "SBIN0000251", "ref": "Local business listing + SBI branch records"}, {"cat": "Banks", "name": "SBI Madakasira Branch", "address": "State Bank Building, Amarapuram Road, Madakasira, Andhra Pradesh 515301", "phone": "8493-288421", "rating": "", "reviews": "", "type": "State Bank of India", "ifsc": "SBIN0000251", "ref": "SBI branch records / bank locator"}, {"cat": "Banks", "name": "CANARA BANK - MADAKASIRA", "address": "4-213, Penukonda Rd, Madakshira, Andhra Pradesh 515301", "phone": "", "rating": "3.0", "reviews": "2", "type": "Bank", "ref": "Local business listing"}]};
-let current="All", shown=data.listings;
-const nav=document.getElementById("nav"), list=document.getElementById("list");
-nav.innerHTML='<button class="active" onclick="filterCat(\'All\',this)">⌂ &nbsp; Home</button>'+data.categories.map(c=>`<button onclick="filterCat('${c}',this)">${data.icons[c]} &nbsp; ${c}</button>`).join('');
-document.getElementById("cat").innerHTML=data.categories.map(c=>`<option>${c}</option>`).join('');
-function card(x){let map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.name+', '+x.address);let phone=x.phone?`<a href="tel:${x.phone.replace(/[^+0-9]/g,'')}">☎ Call</a>`:'';let wa=x.phone?`<a href="https://wa.me/${x.phone.replace(/[^0-9]/g,'')}" target="_blank">WhatsApp</a>`:'';let rating=x.rating?`⭐ ${x.rating}${x.reviews?' ('+x.reviews+' reviews)':''}`:'';return `<article class="listing"><h3>${x.name}</h3><div class="type">${data.icons[x.cat]} ${x.type}</div><div class="addr">📍 ${x.address}</div><div class="meta">${rating}${x.ifsc?' &nbsp; • &nbsp; IFSC: '+x.ifsc:''}</div><div class="actions"><a class="primary" href="${map}" target="_blank">Map</a>${phone}${wa}</div></article>`}
-function render(items,title){shown=items;document.getElementById("title").textContent=title;document.getElementById("count").textContent=items.length+' listing'+(items.length===1?'':'s');list.innerHTML=items.length?items.map(card).join(''):`<div class="empty">No verified listing has been added for this category yet. You can use <b>Add / Claim Listing</b> to submit one.</div>`}
-function filterCat(cat,el){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));el.classList.add('active');current=cat;render(cat==='All'?data.listings:data.listings.filter(x=>x.cat===cat),cat==='All'?'All Listings':cat)}
-function allListings(){document.querySelector('.nav button').click();window.scrollTo({top:0,behavior:'smooth'})}
-function search(){let q=document.getElementById('q').value.toLowerCase().trim();if(!q)return render(data.listings,'All Listings');render(data.listings.filter(x=>(x.name+' '+x.cat+' '+x.address+' '+x.type).toLowerCase().includes(q)),'Search Results')}
-function openModal(){document.getElementById('modal').classList.add('show')}function closeModal(){document.getElementById('modal').classList.remove('show')}
-function submitListing(){let name=document.getElementById('biz').value.trim();if(!name)return toast('Please enter a business name.');let item={cat:document.getElementById('cat').value,name,address:document.getElementById('addr').value.trim(),phone:document.getElementById('phone').value.trim(),rating:'',reviews:'',type:'Submitted listing',ref:'User submission'};let saved=JSON.parse(localStorage.getItem('madakasira_submissions')||'[]');saved.push(item);localStorage.setItem('madakasira_submissions',JSON.stringify(saved));closeModal();toast('Submitted on this device. Connect a database to publish it.');}
-function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(window.tm);window.tm=setTimeout(()=>t.style.display='none',3000)}
-render(data.listings,'All Listings');
+
+let current = "All";
+let shown = data.listings;
+
+const list = document.getElementById("list");
+const categoryGrid = document.getElementById("categoryGrid");
+
+// Display category homepage
+function showCategories() {
+  document.getElementById("homePage").style.display = "block";
+  document.getElementById("listingPage").style.display = "none";
+  document.getElementById("q").value = "";
+}
+
+// Display selected category listings
+function showListings(category) {
+  current = category;
+  document.getElementById("homePage").style.display = "none";
+  document.getElementById("listingPage").style.display = "block";
+
+  const items = data.listings.filter(
+    item => item.cat === category
+  );
+
+  render(items, category);
+}
+
+// Create category icons
+categoryGrid.innerHTML = data.categories.map(category => `
+  <div class="category-card"
+       onclick="showListings('${category}')">
+    <span class="icon">${data.icons[category] || "📂"}</span>
+    <h3>${category}</h3>
+  </div>
+`).join("");
+
+// Business listing card
+function card(x) {
+  let map = "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent(x.name + ", " + x.address);
+
+  let phone = x.phone
+    ? `<a href="tel:${x.phone.replace(/[^+0-9]/g, '')}">☎ Call</a>`
+    : "";
+
+  let wa = x.phone
+    ? `<a href="https://wa.me/${x.phone.replace(/[^0-9]/g, '')}" target="_blank">WhatsApp</a>`
+    : "";
+
+  let rating = x.rating
+    ? `⭐ ${x.rating}${x.reviews ? " (" + x.reviews + " reviews)" : ""}`
+    : "";
+
+  return `<article class="listing">
+    <h3>${x.name}</h3>
+    <div class="type">${data.icons[x.cat] || "📂"} ${x.type}</div>
+    <div class="addr">📍 ${x.address}</div>
+    <div class="meta">${rating}</div>
+    <div class="actions">
+      <a class="primary" href="${map}" target="_blank">Map</a>
+      ${phone}
+      ${wa}
+    </div>
+  </article>`;
+}
+
+// Display listings
+function render(items, title) {
+  shown = items;
+  document.getElementById("title").textContent = title;
+  document.getElementById("count").textContent =
+    items.length + " listings";
+
+  list.innerHTML = items.length
+    ? items.map(card).join("")
+    : '<div class="empty">No listings available yet.</div>';
+}
+
+// Search businesses
+function search() {
+  let q = document.getElementById("q").value.toLowerCase().trim();
+
+  if (!q) {
+    showCategories();
+    return;
+  }
+
+  document.getElementById("homePage").style.display = "none";
+  document.getElementById("listingPage").style.display = "block";
+
+  let results = data.listings.filter(x =>
+    (x.name + " " + x.cat + " " + x.address + " " + x.type)
+      .toLowerCase().includes(q)
+  );
+
+  render(results, "Search Results");
+}
+
+// Add / Claim listing form
+document.getElementById("cat").innerHTML =
+  data.categories.map(c => `<option>${c}</option>`).join("");
+
+function openModal() {
+  document.getElementById("modal").classList.add("show");
+}
+
+function closeModal() {
+  document.getElementById("modal").classList.remove("show");
+}
+
+function submitListing() {
+  let name = document.getElementById("biz").value.trim();
+
+  if (!name) {
+    toast("Please enter a business name.");
+    return;
+  }
+
+  let item = {
+    cat: document.getElementById("cat").value,
+    name: name,
+    address: document.getElementById("addr").value.trim(),
+    phone: document.getElementById("phone").value.trim(),
+    rating: "",
+    reviews: "",
+    type: "Submitted listing"
+  };
+
+  let saved = JSON.parse(
+    localStorage.getItem("madakasira_submissions") || "[]"
+  );
+
+  saved.push(item);
+  localStorage.setItem("madakasira_submissions", JSON.stringify(saved));
+
+  closeModal();
+  toast("Submitted on this device. Connect a database to publish it.");
+}
+
+function toast(message) {
+  let t = document.getElementById("toast");
+  t.textContent = message;
+  t.style.display = "block";
+
+  clearTimeout(window.tm);
+  window.tm = setTimeout(() => {
+    t.style.display = "none";
+  }, 3000);
+}
+
+// Start with categories only
+showCategories();
+
 </script>
 </body></html>
