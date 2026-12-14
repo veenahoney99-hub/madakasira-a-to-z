@@ -24,11 +24,15 @@
 /* Homepage category grid */
 
 .layout {
-  display: grid;
-  grid-template-columns: 320px minmax(0, 1fr);
-  align-items: start;
-  gap: 18px;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
   padding: 20px;
+}
+.layout > .consult-panel {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 18px;
 }
 
 .category-grid {
