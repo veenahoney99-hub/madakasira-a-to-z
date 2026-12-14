@@ -189,7 +189,7 @@ function card(x) {
     : "";
 
   return `<article class="listing">
-    ${x.photos ? `<div style="display:grid;grid-template-columns:repeat(${x.photos.length > 1 ? 2 : 1},minmax(0,1fr));gap:6px;margin-bottom:10px">${x.photos.map(p => `<img src="${p}" alt="${x.name}" style="width:100%;height:150px;object-fit:cover;border-radius:10px">`).join("")}</div>` : ""}
+    ${x.photos ? `<div style="display:grid;grid-template-columns:repeat(${x.photos.length > 1 ? 2 : 1},minmax(0,1fr));gap:6px;margin-bottom:10px">${x.photos.map(p => `<img src="${p}" alt="${x.name}" style="display:block;width:100%;height:auto;max-height:280px;object-fit:contain;object-position:center;border-radius:10px;background:#f4f9fc">`).join("")}</div>` : ""}
     <h3>${x.name}</h3>
     <div class="type">${data.icons[x.cat] || "📂"} ${x.type}</div>
     <div class="addr">📍 ${x.address}</div>
